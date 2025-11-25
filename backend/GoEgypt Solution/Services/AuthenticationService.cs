@@ -65,7 +65,9 @@ namespace Services
                 NationalityId = request.NationalityId,
                 DisplayName = request.DisplayName,
                 DateOfBirth = request.DateOfBirth,
-                Gender = Enum.TryParse<Gender>(request.Gender, true, out var gender) ? gender : throw new Exception("Wrong Gender Type")
+                Gender = Enum.TryParse<Gender>(request.Gender, true, out var gender)
+                            ? gender
+                            : throw new BadRequestException(new List<string> { "Wrong Gender Type" })
             };
 
             var result = await _userManager.CreateAsync(user, request.Password);

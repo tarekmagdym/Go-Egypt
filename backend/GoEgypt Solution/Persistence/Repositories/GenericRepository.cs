@@ -1,4 +1,4 @@
-﻿using Domain.Contracs;
+﻿using Domain.Contracts;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Data; // لازم تعمل using لده

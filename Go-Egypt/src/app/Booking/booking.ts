@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 export interface TravelPackage {
-  id: string;
+  id: number;
   name: string;
   price: string;
   days: string;

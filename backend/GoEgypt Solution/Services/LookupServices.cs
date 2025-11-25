@@ -1,5 +1,4 @@
-﻿using Domain.Contracs;
-using Domain.Contracts;
+﻿using Domain.Contracts;
 using Domain.Models.Identity;
 using ServicesAbstraction;
 using Shared.Lookup;

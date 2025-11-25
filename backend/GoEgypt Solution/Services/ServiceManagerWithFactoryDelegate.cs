@@ -12,7 +12,8 @@ namespace Services
     public class ServiceManagerWithFactoryDelegate(Func<IAuthenticationService> AuthFactory,
                                                     Func<ILookupServices> LookUpService,
                                                     Func<IAttractionService> AttractionFactory,
-                                                    Func<IReviewService> ReviewFactory) : IServiceManager
+                                                    Func<IBookingService> bookingFactory,
+                                                    Func<IReviewService> reviewFactory) : IServiceManager
     {
         public IAuthenticationService AuthenticationService => AuthFactory.Invoke();
 
@@ -20,6 +21,8 @@ namespace Services
 
         public IAttractionService AttractionService => AttractionFactory.Invoke();
 
-        public IReviewService ReviewService => ReviewFactory.Invoke();
+        public IBookingService BookingService => bookingFactory.Invoke();
+
+        public IReviewService ReviewService => reviewFactory.Invoke();
     }
 }

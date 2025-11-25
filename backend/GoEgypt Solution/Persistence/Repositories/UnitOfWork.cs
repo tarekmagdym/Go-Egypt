@@ -1,4 +1,3 @@
-using Domain.Contracs;
 using Domain.Contracts;
 using Domain.Models;
 using Persistence.Data;

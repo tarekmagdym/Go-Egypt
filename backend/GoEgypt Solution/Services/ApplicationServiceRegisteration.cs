@@ -36,6 +36,11 @@ namespace Services
             services.AddScoped<Func<IAttractionService>>(provider => ()
             => provider.GetRequiredService<IAttractionService>());
 
+            services.AddScoped<IBookingService, BookingService>();
+
+            services.AddScoped<Func<IBookingService>>(provider => ()
+            => provider.GetRequiredService<IBookingService>());
+
             services.AddScoped<Func<IReviewService>>(provider => ()
             => provider.GetRequiredService<IReviewService>());
 

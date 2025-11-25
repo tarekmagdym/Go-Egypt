@@ -1,17 +1,20 @@
 <div *ngIf="attractionDetails; else loadingTemplate" class="d-flex flex-column min-vh-100 bg-light">
 
   <div class="position-relative w-100" style="height: 60vh; overflow: hidden;">
-    <img [src]="attractionDetails.mainPhotoPath" [alt]="attractionDetails.name" class="w-100 h-100 rounded" style="object-fit: cover;">
-    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-flex flex-column justify-content-end p-4 p-md-5">
+    <img [src]="attractionDetails.mainPhotoPath" [alt]="attractionDetails.name" class="w-100 h-100 rounded"
+      style="object-fit: cover;">
+    <div
+      class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-flex flex-column justify-content-end p-4 p-md-5">
       <div class="text-white">
         <div class="mb-2 d-flex align-items-center">
           <i class="fa fa-star text-warning me-1"></i>
-          <span>4.9</span> 
+          <span>4.9</span>
         </div>
         <h1 class="fw-bold display-4">{{ attractionDetails.name }}</h1>
         <div class="d-flex flex-column flex-md-row gap-3">
           <div><i class="fa fa-map-marker me-2"></i>{{ attractionDetails.location }}</div>
-          <div><i class="fa fa-clock me-2"></i>{{ attractionDetails.openingTime | slice:0:5 }} - {{ attractionDetails.closingTime | slice:0:5 }}</div>
+          <div><i class="fa fa-clock me-2"></i>{{ attractionDetails.openingTime | slice:0:5 }} - {{
+            attractionDetails.closingTime | slice:0:5 }}</div>
         </div>
       </div>
     </div>
@@ -46,7 +49,8 @@
       <h2 class="fw-bold mb-3">Gallery</h2>
       <div class="bg-white p-4 rounded border border-warning-subtle shadow-sm text-center position-relative">
         <div class="position-relative rounded overflow-hidden" style="height: 400px;">
-          <img [src]="attractionDetails.gallery[activeImageIndex]" class="w-100 h-100 rounded" style="object-fit: cover;">
+          <img [src]="attractionDetails.gallery[activeImageIndex]" class="w-100 h-100 rounded"
+            style="object-fit: cover;">
           <button (click)="prevImage()" class="btn btn-dark position-absolute top-50 start-0 translate-middle-y ms-3">
             <i class="fa fa-chevron-left"></i>
           </button>
@@ -55,16 +59,65 @@
           </button>
         </div>
         <div class="d-flex justify-content-center mt-3 gap-2">
-          <button *ngFor="let img of attractionDetails.gallery; let i = index"
-                  (click)="setImage(i)"
-                  class="rounded-circle"
-                  [ngClass]="activeImageIndex === i ? 'bg-warning' : 'bg-secondary'"
-                  style="width: 12px; height: 12px; border: none;"></button>
+          <button *ngFor="let img of attractionDetails.gallery; let i = index" (click)="setImage(i)"
+            class="rounded-circle" [ngClass]="activeImageIndex === i ? 'bg-warning' : 'bg-secondary'"
+            style="width: 12px; height: 12px; border: none;"></button>
         </div>
       </div>
     </section>
 
-    </main>
+    <!-- Reviews Section -->
+    <section class="mb-5">
+      <h2 class="fw-bold mb-3">Reviews</h2>
+
+      <!-- Add Review Form -->
+      <div class="bg-white p-4 rounded border border-warning-subtle shadow-sm mb-4">
+        <h4 class="fw-semibold mb-3">Write a Review</h4>
+        <form (ngSubmit)="submitReview()">
+          <div class="mb-3">
+            <label class="form-label">Rating</label>
+            <select [(ngModel)]="newReview.rating" name="rating" class="form-select">
+              <option [value]="5">⭐⭐⭐⭐⭐ Excellent</option>
+              <option [value]="4">⭐⭐⭐⭐ Very Good</option>
+              <option [value]="3">⭐⭐⭐ Good</option>
+              <option [value]="2">⭐⭐ Fair</option>
+              <option [value]="1">⭐ Poor</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Your Review</label>
+            <textarea [(ngModel)]="newReview.comment" name="comment" class="form-control" rows="4"
+              placeholder="Share your experience..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-warning text-white">Submit Review</button>
+        </form>
+      </div>
+
+      <!-- Reviews List -->
+      <div class="bg-white p-4 rounded border border-warning-subtle shadow-sm">
+        <h4 class="fw-semibold mb-4">Customer Reviews ({{ reviews.length }})</h4>
+
+        <div *ngIf="reviews.length === 0" class="text-center text-secondary py-5">
+          <p>No reviews yet. Be the first to review!</p>
+        </div>
+
+        <div *ngFor="let review of reviews" class="border-bottom pb-3 mb-3">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <strong>{{ review.userName }}</strong>
+              <div class="text-warning">
+                <span *ngFor="let star of [1,2,3,4,5]">
+                  {{ star <= review.rating ? '⭐' : '☆' }} </span>
+              </div>
+            </div>
+            <small class="text-muted">{{ review.createdAt | date:'short' }}</small>
+          </div>
+          <p class="text-secondary mb-0">{{ review.comment }}</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
 </div>
 
 <ng-template #loadingTemplate>

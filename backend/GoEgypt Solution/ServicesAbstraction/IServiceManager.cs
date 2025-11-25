@@ -13,7 +13,7 @@ namespace ServicesAbstraction
         public ILookupServices LookupServices { get; }
 
         public IAttractionService AttractionService { get; }
-
+        public IBookingService BookingService { get; }
         public IReviewService ReviewService { get; }
 
     }
